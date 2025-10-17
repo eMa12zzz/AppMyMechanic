@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial Cliente</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/Historial.css">
+</head>
+<body>
+    
+    <div class="contenedor-principal">
+        
+        <div class="CuerpoHistorial">
+            <div class="contactoHistorial">
+                <h4 class="contacto-tituloHistorial">My Mechanic</h4>
+                <ul>
+                    <li class="headerButtonHistorial" id="abrir">
+                        <button><ion-icon name="notifications"></ion-icon></button>
+                    </li>
+                </ul>
+            </div>
+            
+            <h2 class="bienvenidoHistorial">Historial de Citas</h2>
+
+            <div class="Historial">
+                <div class="BarraBusqueda">
+                    <input type="text" placeholder="Buscar..." class="Busqueda">
+                </div>
+                
+                <div id="historial-citas">
+                    </div>
+
+                <div class="pagination">
+                    <button id="prevBtn">←</button>
+                    <button class="pageBtn active">1</button>
+                    <button class="pageBtn">2</button>
+                    <button class="pageBtn">3</button>
+                    <button id="nextBtn">→</button>
+                </div>
+            </div>
+        </div>
+        
+    </div> 
+    <div class="modalNotificacionesContainer">
+        <div class="modalNotificaciones">
+            <div class="modalNotificaciones-header">
+                <h2>Notificaciones</h2>
+                <span class="cerrar" id="cerrar"><ion-icon name="close"></ion-icon></span>
+            </div>
+            <hr>              
+        </div>
+    </div>
+
+    <a href="https://api.whatsapp.com/send?phone=50374074602" class="whatsappButton" target="_blank">
+        <ion-icon name="logo-whatsapp"></ion-icon>
+    </a>
+
+    <br><br><br><br><br>
+
+    <div class="BarraNavegacion">
+        <ul>
+            <li class="lista">
+                <a href="index.html">
+                    <span class="icon"><ion-icon name="document-text-outline"></ion-icon></span>
+                    <span class="texto">Inicio</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="#" class="Restriccion">
+                    <span class="icon"><ion-icon name="calendar-outline"></ion-icon></span>
+                    <span class="texto">Agendar</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Historial.html">
+                    <span class="icon"><ion-icon name="documents"></ion-icon></span>
+                    <span class="texto">Historial</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Configuracion.html">
+                    <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+                    <span class="texto">Configuración</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Alerta para acceso restringido -->
+    <div class="alertaBarraNavegacionContainer" id="alertaRestriccion">
+        <div class="alertaBarraNavegacion">
+            <span class="icono"><ion-icon name="alert-circle-outline"></ion-icon></span>
+            <div class="alertaBarraNavegacionMensaje">
+                <span class="texto">Solo personal autorizado.</span>
+            </div>
+            <span class="cerrarAlerta" id="alertaBarraNavegacionCerrar"><ion-icon name="close"></ion-icon></span>
+        </div>
+        <div class="progreso" id="progresoAlerta"></div>
+    </div>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    
+    <script src="js/script.js"></script>
+    <script src="js/historia.js"></script>
+</body>
+</html>

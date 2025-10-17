@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial - My Mechanic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.5;
+            padding: 15px;
+            padding-bottom: 80px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .contactoHistorial {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .contacto-tituloHistorial {
+            color: var(--dark);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .headerButtonHistorial button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .headerButtonHistorial button:active {
+            transform: scale(0.95);
+        }
+
+        /* Título Historial */
+        .bienvenidoHistorial {
+            text-align: center;
+            margin: 20px 0 25px 0;
+            color: var(--dark);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        /* Barra de búsqueda */
+        .BarraBusqueda {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .Busqueda {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            border: 1px solid #e1e8ed;
+            border-radius: 25px;
+            font-size: 16px;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+        }
+
+        .Busqueda:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .BarraBusqueda::after {
+            content: '\f002';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* Contenedor de citas */
+        #historial-citas {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        /* Tarjetas de historial */
+        .cita-historial {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .cita-historial:active {
+            transform: scale(0.98);
+        }
+
+        .cita-header-historial {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .cita-id-historial {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .estado-historial {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .estado-completada {
+            background: rgba(39, 174, 96, 0.15);
+            color: var(--success);
+        }
+
+        .estado-cancelada {
+            background: rgba(231, 76, 60, 0.15);
+            color: var(--danger);
+        }
+
+        .cita-body-historial {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-row-historial {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .info-label-historial {
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .info-value-historial {
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+            text-align: right;
+        }
+
+        /* Paginación */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .pagination button:active {
+            transform: scale(0.95);
+        }
+
+        .pagination button.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* WhatsApp Button */
+        .whatsappButton {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .whatsappButton:active {
+            transform: scale(0.95);
+        }
+
+        /* Barra de navegación */
+        .BarraNavegacion {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--card-bg);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .BarraNavegacion ul {
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
+        }
+
+        .BarraNavegacion .lista a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 0.75rem;
+            padding: 5px;
+        }
+
+        .BarraNavegacion .lista a.active {
+            color: var(--secondary);
+        }
+
+        .BarraNavegacion .icon {
+            font-size: 1.3rem;
+            margin-bottom: 3px;
+        }
+
+        /* Modal Notificaciones */
+        .modalNotificacionesContainer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modalNotificaciones {
+            background: white;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+        }
+
+        .modalNotificaciones-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modalNotificaciones-header h2 {
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .cerrar {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Estados vacíos */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #bdc3c7;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+                padding-bottom: 70px;
+            }
+            
+            .pagination {
+                flex-wrap: wrap;
+            }
+            
+            .pagination button {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .cita-header-historial {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-principal">
+        <div class="CuerpoHistorial">
+            <div class="contactoHistorial">
+                <h4 class="contacto-tituloHistorial">My Mechanic</h4>
+                <ul>
+                    <li class="headerButtonHistorial" id="abrir">
+                        <button><i class="fas fa-bell"></i></button>
+                    </li>
+                </ul>
+            </div>
+            
+            <h2 class="bienvenidoHistorial">Historial de Citas</h2>
+
+            <div class="Historial">
+                <div class="BarraBusqueda">
+                    <input type="text" placeholder="Buscar en historial..." class="Busqueda" id="searchHistorial">
+                </div>
+                
+                <div id="historial-citas">
+                    <!-- Las citas del historial se cargarán aquí -->
+                </div>
+
+                <div class="pagination">
+                    <button id="prevBtn">Anterior</button>
+                    <button class="pageBtn active">1</button>
+                    <button class="pageBtn">2</button>
+                    <button class="pageBtn">3</button>
+                    <button id="nextBtn">Siguiente</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Notificaciones -->
+    <div class="modalNotificacionesContainer" id="modalNotificaciones">
+        <div class="modalNotificaciones">
+            <div class="modalNotificaciones-header">
+                <h2>Notificaciones</h2>
+                <span class="cerrar" id="cerrar"><i class="fas fa-times"></i></span>
+            </div>
+            <hr>
+            <div style="padding: 20px; text-align: center; color: var(--gray);">
+                No hay notificaciones nuevas
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send?phone=1234567890" class="whatsappButton" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Barra de Navegación -->
+    <div class="BarraNavegacion">
+        <ul>
+            <li class="lista">
+                <a href="index.html">
+                    <span class="icon"><i class="fas fa-home"></i></span>
+                    <span class="texto">Inicio</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Agendar.html">
+                    <span class="icon"><i class="fas fa-calendar"></i></span>
+                    <span class="texto">Agendar</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Historial.html" class="active">
+                    <span class="icon"><i class="fas fa-history"></i></span>
+                    <span class="texto">Historial</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Configuracion.html">
+                    <span class="icon"><i class="fas fa-cog"></i></span>
+                    <span class="texto">Configuración</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- SweetAlert JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        // =============================================
+        // SISTEMA DE HISTORIAL REAL - My Mechanic
+        // =============================================
+
+        let todasLasCitasHistorial = [];
+        let citasFiltradasHistorial = [];
+        let paginaActual = 0;
+        const citasPorPagina = 3;
+
+        // 🔐 VERIFICAR AUTENTICACIÓN
+        function verificarAutenticacionHistorial() {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                console.log('🔐 No autenticado, redirigiendo...');
+                window.location.href = '../Inicio Sesion/IniciarSeccionEmpleado.html';
+                return false;
+            }
+            return true;
+        }
+
+        // 📡 OBTENER HISTORIAL REAL DEL API
+        async function obtenerHistorialReal() {
+            if (!verificarAutenticacionHistorial()) return;
+
+            try {
+                mostrarLoaderHistorial(true);
+                
+                const token = localStorage.getItem('authToken');
+                const response = await fetch('http://localhost:8080/citas/obtener', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.status === 401) {
+                    localStorage.removeItem('authToken');
+                    window.location.href = '../Inicio Sesion/IniciarSeccionEmpleado.html';
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Error ${response.status}: ${await response.text()}`);
+                }
+
+                const citasData = await response.json();
+                console.log('✅ Historial obtenido del API:', citasData);
+                
+                // Filtrar solo citas completadas o canceladas (historial)
+                todasLasCitasHistorial = procesarHistorialAPI(citasData);
+                citasFiltradasHistorial = [...todasLasCitasHistorial];
+                
+                mostrarHistorialReal();
+                configurarPaginacionReal();
+                
+            } catch (error) {
+                console.error('❌ Error obteniendo historial:', error);
+                mostrarErrorHistorial('No se pudo cargar el historial. Usando datos de ejemplo.');
+                usarDatosEjemploHistorial();
+            } finally {
+                mostrarLoaderHistorial(false);
+            }
+        }
+
+        // 🔄 PROCESAR DATOS DEL API PARA HISTORIAL
+        function procesarHistorialAPI(citasData) {
+            let citasProcesadas = [];
+
+            // Obtener array de citas
+            if (Array.isArray(citasData)) {
+                citasProcesadas = citasData;
+            } else if (citasData.content && Array.isArray(citasData.content)) {
+                citasProcesadas = citasData.content;
+            }
+
+            // Filtrar solo citas completadas o canceladas para historial
+            return citasProcesadas
+                .filter(cita => {
+                    const estado = cita.citaEstado || cita.estado;
+                    return estado === 'completada' || estado === 'finalizada' || estado === 'cancelada';
+                })
+                .map(cita => ({
+                    id: cita.idCita || cita.id,
+                    estado: cita.citaEstado || cita.estado,
+                    modelo: cita.carroModelo || cita.modelo || 'Modelo no especificado',
+                    fecha: formatearFechaHistorial(cita.citaFecha || cita.fecha),
+                    idCarro: cita.idCarro || 'N/A',
+                    servicio: obtenerServicioPrincipal(cita.servicios),
+                    costo: calcularCosto(cita),
+                    cliente: cita.clienteNombre || 'Cliente no especificado',
+                    datosCompletos: cita
+                }))
+                .sort((a, b) => new Date(b.datosCompletos.citaFecha || b.datosCompletos.fecha) - new Date(a.datosCompletos.citaFecha || a.datosCompletos.fecha));
+        }
+
+        // 🛠️ OBTENER SERVICIO PRINCIPAL
+        function obtenerServicioPrincipal(servicios) {
+            if (!servicios || !Array.isArray(servicios) || servicios.length === 0) {
+                return 'Servicio no especificado';
+            }
+            return servicios[0];
+        }
+
+        // 💰 CALCULAR COSTO
+        function calcularCosto(cita) {
+            // Aquí puedes ajustar según cómo manejes los costos en tu API
+            if (cita.costo) return `$${cita.costo}.00`;
+            if (cita.estado === 'cancelada') return '$0.00';
+            
+            // Costo por defecto basado en servicios
+            const servicios = cita.servicios || [];
+            const costoBase = servicios.length * 150; // $150 por servicio
+            return `$${costoBase}.00`;
+        }
+
+        // 📅 FORMATEAR FECHA PARA HISTORIAL
+        function formatearFechaHistorial(fechaISO) {
+            if (!fechaISO) return 'Fecha no especificada';
+            
+            try {
+                const fecha = new Date(fechaISO);
+                const opciones = {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                };
+                return fecha.toLocaleDateString('es-ES', opciones);
+            } catch (error) {
+                return fechaISO;
+            }
+        }
+
+        // 🎨 MOSTRAR HISTORIAL REAL
+        function mostrarHistorialReal() {
+            const container = document.getElementById('historial-citas');
+            
+            if (citasFiltradasHistorial.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-history"></i>
+                        <h3>No hay citas en el historial</h3>
+                        <p>No se encontraron citas completadas o canceladas</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Calcular paginación
+            const inicio = paginaActual * citasPorPagina;
+            const fin = inicio + citasPorPagina;
+            const citasPagina = citasFiltradasHistorial.slice(inicio, fin);
+            const totalPaginas = Math.ceil(citasFiltradasHistorial.length / citasPorPagina);
+
+            container.innerHTML = citasPagina.map(cita => `
+                <div class="cita-historial">
+                    <div class="cita-header-historial">
+                        <div class="cita-id-historial">Cita #${cita.id}</div>
+                        <div class="estado-historial ${cita.estado === 'completada' || cita.estado === 'finalizada' ? 'estado-completada' : 'estado-cancelada'}">
+                            ${cita.estado === 'completada' || cita.estado === 'finalizada' ? 'Completada' : 'Cancelada'}
+                        </div>
+                    </div>
+                    <div class="cita-body-historial">
+                        <div class="info-row-historial">
+                            <span class="info-label-historial">Cliente:</span>
+                            <span class="info-value-historial">${cita.cliente}</span>
+                        </div>
+                        <div class="info-row-historial">
+                            <span class="info-label-historial">Vehículo:</span>
+                            <span class="info-value-historial">${cita.modelo}</span>
+                        </div>
+                        <div class="info-row-historial">
+                            <span class="info-label-historial">ID Carro:</span>
+                            <span class="info-value-historial">${cita.idCarro}</span>
+                        </div>
+                        <div class="info-row-historial">
+                            <span class="info-label-historial">Servicio:</span>
+                            <span class="info-value-historial">${cita.servicio}</span>
+                        </div>
+                        <div class="info-row-historial">
+                            <span class="info-label-historial">Fecha:</span>
+                            <span class="info-value-historial">${cita.fecha}</span>
+                        </div>
+                        <div class="info-row-historial">
+                            <span class="info-label-historial">Costo:</span>
+                            <span class="info-value-historial" style="color: ${cita.estado === 'completada' || cita.estado === 'finalizada' ? 'var(--success)' : 'var(--danger)'}; font-weight: 700;">
+                                ${cita.costo}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Actualizar controles de paginación
+            actualizarPaginacionReal(totalPaginas);
+        }
+
+        // 🔢 CONFIGURAR PAGINACIÓN REAL
+        function configurarPaginacionReal() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (prevBtn) {
+                prevBtn.onclick = () => cambiarPagina(-1);
+            }
+
+            if (nextBtn) {
+                nextBtn.onclick = () => cambiarPagina(1);
+            }
+        }
+
+        // 🔄 CAMBIAR PÁGINA
+        function cambiarPagina(direccion) {
+            const nuevaPagina = paginaActual + direccion;
+            const totalPaginas = Math.ceil(citasFiltradasHistorial.length / citasPorPagina);
+
+            if (nuevaPagina >= 0 && nuevaPagina < totalPaginas) {
+                paginaActual = nuevaPagina;
+                mostrarHistorialReal();
+                
+                // Efecto visual
+                Swal.fire({
+                    title: `Página ${nuevaPagina + 1}`,
+                    icon: 'info',
+                    timer: 800,
+                    showConfirmButton: false
+                });
+            }
+        }
+
+        // 🎛️ ACTUALIZAR PAGINACIÓN
+        function actualizarPaginacionReal(totalPaginas) {
+            const paginationContainer = document.querySelector('.pagination');
+            if (!paginationContainer) return;
+
+            // Limpiar botones de página existentes
+            const pageButtons = paginationContainer.querySelectorAll('.pageBtn');
+            pageButtons.forEach(btn => btn.remove());
+
+            // Crear botones de página
+            const pageButtonsWrapper = document.createElement('div');
+            pageButtonsWrapper.style.display = 'flex';
+            pageButtonsWrapper.style.gap = '5px';
+            pageButtonsWrapper.style.alignItems = 'center';
+
+            for (let i = 0; i < totalPaginas; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `pageBtn ${i === paginaActual ? 'active' : ''}`;
+                pageBtn.textContent = i + 1;
+                pageBtn.onclick = () => {
+                    paginaActual = i;
+                    mostrarHistorialReal();
+                };
+                pageButtonsWrapper.appendChild(pageBtn);
+            }
+
+            // Insertar después del botón anterior
+            const prevBtn = document.getElementById('prevBtn');
+            paginationContainer.insertBefore(pageButtonsWrapper, prevBtn.nextSibling);
+
+            // Actualizar estado de botones anterior/siguiente
+            document.getElementById('prevBtn').disabled = paginaActual === 0;
+            document.getElementById('nextBtn').disabled = paginaActual === totalPaginas - 1;
+        }
+
+        // 🔍 BUSCAR EN HISTORIAL REAL
+        function buscarHistorialReal() {
+            const busqueda = document.getElementById('searchHistorial').value.toLowerCase();
+            
+            citasFiltradasHistorial = todasLasCitasHistorial.filter(cita => 
+                cita.cliente.toLowerCase().includes(busqueda) || 
+                cita.modelo.toLowerCase().includes(busqueda) ||
+                cita.fecha.toLowerCase().includes(busqueda) ||
+                cita.servicio.toLowerCase().includes(busqueda) ||
+                cita.estado.toLowerCase().includes(busqueda) ||
+                cita.id.toString().includes(busqueda)
+            );
+            
+            paginaActual = 0; // Resetear a primera página
+            mostrarHistorialReal();
+        }
+
+        // ⚠️ MOSTRAR ERROR
+        function mostrarErrorHistorial(mensaje) {
+            Swal.fire({
+                title: 'Error',
+                text: mensaje,
+                icon: 'error',
+                confirmButtonColor: '#e74c3c'
+            });
+        }
+
+        // 🔄 MOSTRAR/OCULTAR LOADER
+        function mostrarLoaderHistorial(mostrar) {
+            const loader = document.querySelector('.loader');
+            if (loader) {
+                loader.style.display = mostrar ? 'block' : 'none';
+            }
+        }
+
+        // 🎪 USAR DATOS DE EJEMPLO (fallback)
+        function usarDatosEjemploHistorial() {
+            console.log('🎮 Usando datos de ejemplo para historial...');
+            
+            const fechaPasada = new Date();
+            fechaPasada.setDate(fechaPasada.getDate() - 7);
+            
+            todasLasCitasHistorial = [
+                {
+                    id: 1,
+                    estado: "completada",
+                    modelo: "Toyota Corolla 2022",
+                    fecha: formatearFechaHistorial(fechaPasada.toISOString()),
+                    idCarro: "CAR-001",
+                    servicio: "Cambio de aceite",
+                    costo: "$250.00",
+                    cliente: "Juan Pérez"
+                },
+                {
+                    id: 2,
+                    estado: "cancelada",
+                    modelo: "Honda Civic 2021",
+                    fecha: formatearFechaHistorial(new Date().toISOString()),
+                    idCarro: "CAR-002", 
+                    servicio: "Alineación y balanceo",
+                    costo: "$0.00",
+                    cliente: "María García"
+                }
+            ];
+            
+            citasFiltradasHistorial = [...todasLasCitasHistorial];
+            mostrarHistorialReal();
+            configurarPaginacionReal();
+        }
+
+        // 🚀 INICIALIZAR PÁGINA
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Iniciando página de historial...');
+            
+            // Obtener historial real
+            setTimeout(() => {
+                obtenerHistorialReal();
+            }, 1000);
+            
+            // Configurar búsqueda en tiempo real
+            document.getElementById('searchHistorial').addEventListener('input', buscarHistorialReal);
+            
+            // Configurar modal de notificaciones
+            const abrirBtn = document.getElementById('abrir');
+            const cerrarBtn = document.getElementById('cerrar');
+            const modal = document.getElementById('modalNotificaciones');
+
+            if (abrirBtn && modal) {
+                abrirBtn.addEventListener('click', () => {
+                    modal.style.display = 'flex';
+                });
+            }
+
+            if (cerrarBtn) {
+                cerrarBtn.addEventListener('click', () => {
+                    modal.style.display = 'none';
+                });
+            }
+
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+
+            // Mejorar experiencia táctil
+            document.addEventListener('touchstart', function(e) {
+                if (e.target.classList.contains('cita-historial') || e.target.classList.contains('btn')) {
+                    e.target.style.transform = 'scale(0.98)';
+                }
+            });
+            
+            document.addEventListener('touchend', function(e) {
+                if (e.target.classList.contains('cita-historial') || e.target.classList.contains('btn')) {
+                    e.target.style.transform = 'scale(1)';
+                }
+            });
+        });
+
+        console.log('✅ Sistema de historial real cargado');
+    </script>
+</body>
+</html>

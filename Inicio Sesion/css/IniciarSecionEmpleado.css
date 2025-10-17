@@ -1,0 +1,486 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --primary-purple: #444444;
+    --light-purple: #D7D2EF;
+    --yellow: #b96ff7;
+    --dark-purple: #444444;
+    --text-color: #333;
+    --placeholder-color: #888;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* CONTENEDOR PRINCIPAL - PANTALLA COMPLETA */
+.container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* DECORACIONES SIMPLIFICADAS */
+.top-decoration-yellow {
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 300px;
+    height: 300px;
+    background-color: var(--yellow);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.top-decoration-small-yellow {
+    position: absolute;
+    top: 50px;
+    right: -100px;
+    width: 200px;
+    height: 200px;
+    background-color: var(--yellow);
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0.7;
+}
+
+.bottom-decoration-purple {
+    position: absolute;
+    bottom: -100px;
+    left: -100px;
+    width: 250px;
+    height: 250px;
+    background-color: var(--dark-purple);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.bottom-decoration-black {
+    position: absolute;
+    bottom: -150px;
+    right: -150px;
+    width: 300px;
+    height: 300px;
+    background-color: #5064a5;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* BOTÓN DE RETROCESO */
+.back-button {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    z-index: 10;
+}
+
+.back-button a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 28px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* SECCIÓN DE LOGIN CENTRADA */
+.login-section {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 50px;
+    text-align: center;
+    width: 100%;
+}
+
+/* GRUPOS DE INPUT */
+.input-group {
+    width: 100%;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 18px 55px 18px 22px;
+    border: 2px solid var(--light-purple);
+    border-radius: 30px;
+    background-color: #fff;
+    color: var(--text-color);
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    height: 60px;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-purple);
+}
+
+.input-group input::placeholder {
+    color: var(--placeholder-color);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* CONTENEDOR DE CONTRASEÑA */
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* BOTÓN TOGGLE PASSWORD SIMPLIFICADO */
+.toggle-password {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--placeholder-color);
+    cursor: pointer;
+    font-size: 22px;
+    z-index: 2;
+    padding: 8px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: var(--primary-purple);
+}
+
+/* BOTÓN DE LOGIN SIMPLIFICADO */
+.login-button {
+    width: 100%;
+    padding: 18px 20px;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--primary-purple);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: 'Poppins', sans-serif;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.login-button:hover {
+    background-color: #5a4abc;
+}
+
+.login-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* MENSAJES SIMPLIFICADOS */
+.message {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 30px;
+    margin: 20px 0;
+    font-weight: 500;
+    text-align: center;
+    display: none;
+    font-size: 14px;
+    position: relative;
+    z-index: 10;
+}
+
+.message.error {
+    background-color: #ffebee;
+    color: #d32f2f;
+    border: 2px solid #f44336;
+}
+
+.message.success {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+    border: 2px solid #4caf50;
+}
+
+/* SPINNER SIMPLIFICADO */
+.spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s linear infinite;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ESTADOS DE VALIDACIÓN */
+.input-group input.error {
+    border-color: #f44336;
+    background-color: #ffebee;
+}
+
+.input-group input.success {
+    border-color: #4caf50;
+    background-color: #e8f5e8;
+}
+
+/* ============================================ */
+/* RESPONSIVE DESIGN SIMPLIFICADO */
+/* ============================================ */
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .container {
+        padding: 30px;
+    }
+    
+    .login-section {
+        max-width: 350px;
+    }
+    
+    h1 {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+    
+    .input-group input {
+        height: 55px;
+        padding: 16px 50px 16px 20px;
+    }
+    
+    .login-button {
+        height: 55px;
+    }
+    
+    /* Ajustar decoraciones para tablet */
+    .top-decoration-yellow {
+        top: -80px;
+        left: -80px;
+        width: 250px;
+        height: 250px;
+    }
+    
+    .top-decoration-small-yellow {
+        top: 30px;
+        right: -80px;
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    
+    .login-section {
+        max-width: 320px;
+    }
+    
+    h1 {
+        font-size: 28px;
+        margin-bottom: 35px;
+    }
+    
+    .input-group input {
+        height: 50px;
+        padding: 14px 50px 14px 20px;
+        font-size: 15px;
+    }
+    
+    .toggle-password {
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+    
+    .login-button {
+        height: 50px;
+        font-size: 16px;
+    }
+    
+    .message {
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+    
+    .back-button {
+        top: 20px;
+        left: 20px;
+    }
+    
+    .back-button a {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+    
+    /* Ajustar decoraciones para móvil */
+    .top-decoration-yellow {
+        top: -60px;
+        left: -60px;
+        width: 200px;
+        height: 200px;
+    }
+    
+    .top-decoration-small-yellow {
+        top: 20px;
+        right: -60px;
+        width: 150px;
+        height: 150px;
+    }
+    
+    .bottom-decoration-purple {
+        bottom: -80px;
+        left: -80px;
+        width: 200px;
+        height: 200px;
+    }
+    
+    .bottom-decoration-black {
+        bottom: -100px;
+        right: -100px;
+        width: 220px;
+        height: 220px;
+    }
+}
+
+/* MÓVIL PEQUEÑO */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .login-section {
+        max-width: 100%;
+    }
+    
+    h1 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+    
+    .input-group {
+        margin-bottom: 20px;
+    }
+    
+    .input-group input {
+        height: 48px;
+        padding: 12px 45px 12px 18px;
+    }
+    
+    .toggle-password {
+        right: 12px;
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+    
+    .login-button {
+        height: 48px;
+        font-size: 16px;
+        margin-top: 15px;
+    }
+    
+    /* Ocultar algunas decoraciones en móviles muy pequeños */
+    .top-decoration-small-yellow {
+        opacity: 0.4;
+    }
+    
+    .bottom-decoration-black {
+        opacity: 0.4;
+    }
+}
+
+/* ORIENTACIÓN HORIZONTAL */
+@media (max-height: 500px) and (orientation: landscape) {
+    .container {
+        padding: 10px;
+        justify-content: flex-start;
+        overflow-y: auto;
+    }
+    
+    .login-section {
+        margin-top: 60px;
+        margin-bottom: 20px;
+    }
+    
+    h1 {
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+    
+    .input-group {
+        margin-bottom: 15px;
+    }
+    
+    .input-group input {
+        height: 45px;
+        padding: 10px 45px 10px 15px;
+    }
+    
+    .login-button {
+        height: 45px;
+        margin-top: 10px;
+    }
+    
+    /* Reducir decoraciones en landscape */
+    .top-decoration-yellow,
+    .top-decoration-small-yellow,
+    .bottom-decoration-purple,
+    .bottom-decoration-black {
+        transform: scale(0.6);
+    }
+}

@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Mechanic - Citas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.5;
+            padding: 15px;
+            padding-bottom: 80px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Header optimizado para móvil */
+        .Contacto {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .contacto-titulo {
+            color: var(--dark);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        /* Barra de búsqueda optimizada */
+        .BarraBusqueda {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        /* Estilos mejorados para SweetAlert */
+.custom-swal-popup {
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.custom-swal-title {
+    color: #2c3e50;
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.custom-swal-header {
+    border-bottom: 1px solid #ecf0f1;
+    padding-bottom: 15px;
+}
+
+.swal2-input:focus, .swal2-textarea:focus, .swal2-select:focus {
+    border-color: #3498db !important;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2) !important;
+}
+
+        .Busqueda {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            border: 1px solid #e1e8ed;
+            border-radius: 25px;
+            font-size: 16px; /* Evita zoom en iOS */
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+        }
+
+        .Busqueda:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .BarraBusqueda::after {
+            content: '\f002';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* Contenedor de citas - Scroll suave */
+        .citas-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding-bottom: 10px;
+        }
+
+        /* Tarjetas optimizadas para móvil */
+        .cita-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .cita-card:active {
+            transform: scale(0.98);
+        }
+
+        .cita-header {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .cita-id {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .estado {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .estado.pendiente {
+            background: rgba(243, 156, 18, 0.15);
+            color: var(--warning);
+        }
+
+        .estado.cancelada {
+            background: rgba(231, 76, 60, 0.15);
+            color: var(--danger);
+        }
+
+        .cita-body {
+            padding: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+
+        .info-label {
+            font-weight: 600;
+            min-width: 80px;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .info-value {
+            flex: 1;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .cita-footer {
+            padding: 15px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-editar {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-eliminar {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Barra de navegación móvil */
+        .BarraNavegacion {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--card-bg);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .BarraNavegacion ul {
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
+        }
+
+        .BarraNavegacion .lista a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 0.75rem;
+            padding: 5px;
+        }
+
+        .BarraNavegacion .lista a.active {
+            color: var(--secondary);
+        }
+
+        .BarraNavegacion .icon {
+            font-size: 1.3rem;
+            margin-bottom: 3px;
+        }
+
+        /* Estados vacíos y loading */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #bdc3c7;
+        }
+
+        /* Loader optimizado */
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mejoras de accesibilidad táctil */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+                padding-bottom: 70px;
+            }
+            
+            .cita-footer {
+                flex-direction: column;
+            }
+            
+            .btn {
+                padding: 12px;
+            }
+            
+            .Busqueda {
+                padding: 12px 40px 12px 15px;
+            }
+        }
+
+        /* Soporte para dispositivos muy pequeños */
+        @media (max-width: 320px) {
+            .cita-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .info-row {
+                flex-direction: column;
+                gap: 4px;
+            }
+            
+            .info-label {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="Contacto">
+        <h4 class="contacto-titulo">My Mechanic</h4>
+        <ul>
+            <li class="headerButton" id="abrir">
+                <!-- Botón para abrir modal -->
+            </li>
+        </ul>
+    </div>
+
+    <!--Cuerpo-->
+    <div class="CuerpoAgendar">
+        <!-- Barra de búsqueda -->
+        <div class="BarraBusqueda">
+            <input type="text" class="Busqueda" placeholder="Buscar citas..." id="searchInput">
+        </div>
+        
+        <!-- Contenedor de citas -->
+        <div id="citas-container">
+            <!-- Las citas se cargarán aquí dinámicamente -->
+        </div>
+        
+        <!-- Loader -->
+        <div id="loader-container">
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <!-- Barra de Navegación -->
+    <div class="BarraNavegacion">
+        <ul>
+            <li class="lista">
+                <a href="index.html">
+                    <span class="icon"><i class="fas fa-home"></i></span>
+                    <span class="texto">Inicio</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Agendar.html" class="active">
+                    <span class="icon"><i class="fas fa-calendar"></i></span>
+                    <span class="texto">Agendar</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Historial.html">
+                    <span class="icon"><i class="fas fa-history"></i></span>
+                    <span class="texto">Historial</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Configuracion.html">
+                    <span class="icon"><i class="fas fa-cog"></i></span>
+                    <span class="texto">Configuración</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- SweetAlert JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        // =============================================
+        // SISTEMA DE CITAS REALES - My Mechanic
+        // =============================================
+
+        let todasLasCitas = [];
+        let citasFiltradas = [];
+
+        // 🔐 VERIFICAR AUTENTICACIÓN
+        function verificarAutenticacion() {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                console.log('🔐 No autenticado, redirigiendo...');
+                window.location.href = '../Inicio Sesion/IniciarSeccionEmpleado.html';
+                return false;
+            }
+            return true;
+        }
+
+        // 📡 OBTENER CITAS REALES DEL API
+        async function obtenerCitasReales() {
+            if (!verificarAutenticacion()) return;
+
+            try {
+                mostrarLoader(true);
+                
+                const token = localStorage.getItem('authToken');
+                const response = await fetch('http://localhost:8080/citas/obtener', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.status === 401) {
+                    localStorage.removeItem('authToken');
+                    window.location.href = '../Inicio Sesion/IniciarSeccionEmpleado.html';
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Error ${response.status}: ${await response.text()}`);
+                }
+
+                const citasData = await response.json();
+                console.log('✅ Citas obtenidas del API:', citasData);
+                
+                // Procesar las citas según la estructura de tu API
+                todasLasCitas = procesarCitasAPI(citasData);
+                citasFiltradas = [...todasLasCitas];
+                
+                mostrarCitasReales();
+                
+            } catch (error) {
+                console.error('❌ Error obteniendo citas:', error);
+                mostrarError('No se pudieron cargar las citas. Usando datos de ejemplo.');
+                usarDatosEjemplo();
+            } finally {
+                mostrarLoader(false);
+            }
+        }
+
+        // 🔄 PROCESAR DATOS DEL API
+        function procesarCitasAPI(citasData) {
+            // Si la respuesta es un array, usarlo directamente
+            if (Array.isArray(citasData)) {
+                return citasData.map(cita => ({
+                    id: cita.idCita || cita.id,
+                    estado: mapearEstado(cita.citaEstado || cita.estado),
+                    modelo: cita.carroModelo || cita.modelo || 'Modelo no especificado',
+                    fecha: formatearFecha(cita.citaFecha || cita.fecha),
+                    idCarro: cita.idCarro || 'N/A',
+                    cliente: cita.clienteNombre || 'Cliente no especificado',
+                    servicios: cita.servicios || [],
+                    // Datos completos para editar
+                    datosCompletos: cita
+                }));
+            }
+            
+            // Si es paginado, usar el contenido
+            if (citasData.content && Array.isArray(citasData.content)) {
+                return citasData.content.map(cita => ({
+                    id: cita.idCita || cita.id,
+                    estado: mapearEstado(cita.citaEstado || cita.estado),
+                    modelo: cita.carroModelo || cita.modelo || 'Modelo no especificado',
+                    fecha: formatearFecha(cita.citaFecha || cita.fecha),
+                    idCarro: cita.idCarro || 'N/A',
+                    cliente: cita.clienteNombre || 'Cliente no especificado',
+                    servicios: cita.servicios || [],
+                    datosCompletos: cita
+                }));
+            }
+
+            return [];
+        }
+
+        // 🎯 MAPEAR ESTADOS DEL API
+        function mapearEstado(estadoAPI) {
+            const estados = {
+                'pendiente': 'pendiente',
+                'en_progreso': 'pendiente', 
+                'completada': 'completada',
+                'finalizada': 'completada',
+                'cancelada': 'cancelada'
+            };
+            return estados[estadoAPI] || 'pendiente';
+        }
+
+        // 📅 FORMATEAR FECHA
+        function formatearFecha(fechaISO) {
+            if (!fechaISO) return 'Fecha no especificada';
+            
+            try {
+                const fecha = new Date(fechaISO);
+                const opciones = {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                };
+                return fecha.toLocaleDateString('es-ES', opciones);
+            } catch (error) {
+                return fechaISO;
+            }
+        }
+
+        // 🎨 MOSTRAR CITAS REALES
+        function mostrarCitasReales() {
+            const container = document.getElementById('citas-container');
+            
+            if (citasFiltradas.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>No se encontraron citas</h3>
+                        <p>No hay citas que coincidan con tu búsqueda</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = citasFiltradas.map(cita => `
+                <div class="cita-card">
+                    <div class="cita-header">
+                        <div class="cita-id">Cita #${cita.id}</div>
+                        <div class="estado ${cita.estado}">${cita.estado}</div>
+                    </div>
+                    <div class="cita-body">
+                        <div class="info-row">
+                            <div class="info-label">Cliente</div>
+                            <div class="info-value">${cita.cliente}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Vehículo</div>
+                            <div class="info-value">${cita.modelo}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">ID Carro</div>
+                            <div class="info-value">${cita.idCarro}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">Fecha</div>
+                            <div class="info-value">${cita.fecha}</div>
+                        </div>
+                        ${cita.servicios && cita.servicios.length > 0 ? `
+                        <div class="info-row">
+                            <div class="info-label">Servicios</div>
+                            <div class="info-value">${cita.servicios.join(', ')}</div>
+                        </div>
+                        ` : ''}
+                    </div>
+                    <div class="cita-footer">
+                        <button class="btn btn-editar" onclick="editarCitaReal(${cita.id})">
+                            <i class="fas fa-edit"></i>
+                            Editar
+                        </button>
+                        <button class="btn btn-eliminar" onclick="eliminarCitaReal(${cita.id})">
+                            <i class="fas fa-trash"></i>
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ✏️ EDITAR CITA REAL
+        // ✏️ EDITAR CITA REAL - FORMULARIO COMPLETO
+// ✏️ EDITAR CITA REAL - FORMULARIO COMPLETO MEJORADO
+async function editarCitaReal(id) {
+    const cita = todasLasCitas.find(c => c.id === id);
+    
+    if (!cita) {
+        mostrarError('No se encontró la cita seleccionada');
+        return;
+    }
+
+    // Obtener opciones de servicios y estados
+    const { value: formData } = await Swal.fire({
+        title: `Editar Cita #${id}`,
+        html: `
+            <div style="text-align: left; max-height: 70vh; overflow-y: auto; padding: 5px;">
+                <div style="margin-bottom: 20px; background: #f8f9fa; padding: 15px; border-radius: 10px; border-left: 4px solid #3498db;">
+                    <h4 style="margin: 0 0 10px 0; color: #2c3e50; font-size: 16px;">📋 Información de la Cita</h4>
+                    <p style="margin: 5px 0; color: #7f8c8d; font-size: 14px;">ID: #${id}</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50; font-size: 14px;">
+                        👤 Cliente
+                    </label>
+                    <input 
+                        id="swal-cliente" 
+                        class="swal2-input" 
+                        placeholder="Nombre completo del cliente" 
+                        value="${cita.cliente || ''}"
+                        style="width: 100%; padding: 12px 15px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; transition: border-color 0.3s;"
+                        onfocus="this.style.borderColor='#3498db'"
+                        onblur="this.style.borderColor='#e9ecef'"
+                    >
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50; font-size: 14px;">
+                        🚗 Vehículo
+                    </label>
+                    <input 
+                        id="swal-vehiculo" 
+                        class="swal2-input" 
+                        placeholder="Marca y modelo del vehículo" 
+                        value="${cita.modelo || ''}"
+                        style="width: 100%; padding: 12px 15px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; transition: border-color 0.3s;"
+                        onfocus="this.style.borderColor='#3498db'"
+                        onblur="this.style.borderColor='#e9ecef'"
+                    >
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50; font-size: 14px;">
+                        🔢 ID Carro
+                    </label>
+                    <input 
+                        id="swal-idCarro" 
+                        class="swal2-input" 
+                        placeholder="Identificación del carro" 
+                        value="${cita.idCarro || ''}"
+                        style="width: 100%; padding: 12px 15px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; transition: border-color 0.3s;"
+                        onfocus="this.style.borderColor='#3498db'"
+                        onblur="this.style.borderColor='#e9ecef'"
+                    >
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50; font-size: 14px;">
+                        📅 Fecha y Hora
+                    </label>
+                    <input 
+                        id="swal-fecha" 
+                        type="datetime-local" 
+                        class="swal2-input" 
+                        value="${obtenerFechaParaInput(cita.datosCompletos?.citaFecha || cita.datosCompletos?.fecha)}"
+                        style="width: 100%; padding: 12px 15px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; transition: border-color 0.3s;"
+                        onfocus="this.style.borderColor='#3498db'"
+                        onblur="this.style.borderColor='#e9ecef'"
+                    >
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50; font-size: 14px;">
+                        📊 Estado
+                    </label>
+                    <select id="swal-estado" style="width: 100%; padding: 12px 15px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; background: white; transition: border-color 0.3s;"
+                        onfocus="this.style.borderColor='#3498db'"
+                        onblur="this.style.borderColor='#e9ecef'">
+                        <option value="pendiente" ${cita.estado === 'pendiente' ? 'selected' : ''}>⏳ Pendiente</option>
+                        <option value="en_progreso" ${cita.estado === 'en_progreso' ? 'selected' : ''}>🔧 En Progreso</option>
+                        <option value="completada" ${cita.estado === 'completada' ? 'selected' : ''}>✅ Completada</option>
+                        <option value="cancelada" ${cita.estado === 'cancelada' ? 'selected' : ''}>❌ Cancelada</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50; font-size: 14px;">
+                        🛠️ Servicios
+                    </label>
+                    <textarea 
+                        id="swal-servicios" 
+                        class="swal2-input" 
+                        placeholder="Servicios requeridos (separados por coma)" 
+                        style="width: 100%; padding: 12px 15px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; height: 90px; resize: vertical; transition: border-color 0.3s; font-family: inherit;"
+                        onfocus="this.style.borderColor='#3498db'"
+                        onblur="this.style.borderColor='#e9ecef'"
+                    >${Array.isArray(cita.servicios) ? cita.servicios.join(', ') : (cita.servicios || '')}</textarea>
+                    <small style="color: #7f8c8d; font-size: 12px; display: block; margin-top: 5px;">
+                        Ejemplo: Cambio de aceite, Rotación de llantas, Alineación
+                    </small>
+                </div>
+            </div>
+        `,
+        width: '500px',
+        padding: '20px',
+        background: '#ffffff',
+        backdrop: 'rgba(0,0,0,0.6)',
+        focusConfirm: false,
+        showCancelButton: true,
+        confirmButtonText: '💾 Actualizar Cita',
+        cancelButtonText: '❌ Cancelar',
+        confirmButtonColor: '#27ae60',
+        cancelButtonColor: '#e74c3c',
+        customClass: {
+            popup: 'custom-swal-popup',
+            header: 'custom-swal-header',
+            title: 'custom-swal-title',
+            closeButton: 'custom-swal-close'
+        },
+        preConfirm: () => {
+            return {
+                cliente: document.getElementById('swal-cliente').value,
+                vehiculo: document.getElementById('swal-vehiculo').value,
+                idCarro: document.getElementById('swal-idCarro').value,
+                fecha: document.getElementById('swal-fecha').value,
+                estado: document.getElementById('swal-estado').value,
+                servicios: document.getElementById('swal-servicios').value
+                            .split(',')
+                            .map(s => s.trim())
+                            .filter(s => s !== '')
+            };
+        },
+        validation: (formData) => {
+            if (!formData.cliente?.trim()) return 'El nombre del cliente es requerido';
+            if (!formData.vehiculo?.trim()) return 'El modelo del vehículo es requerido';
+            if (!formData.fecha) return 'La fecha y hora son requeridas';
+            if (new Date(formData.fecha) < new Date()) return 'La fecha no puede ser en el pasado';
+            return null;
+        }
+    });
+
+    if (formData) {
+        await actualizarCitaEnAPI(id, formData);
+    }
+}
+
+// 🔄 ACTUALIZAR CITA EN EL API
+async function actualizarCitaEnAPI(id, datosActualizados) {
+    try {
+        mostrarLoader(true);
+        
+        const token = localStorage.getItem('authToken');
+        
+        // Preparar datos para el API según tu estructura
+        const datosAPI = {
+            idCita: id,
+            clienteNombre: datosActualizados.cliente,
+            carroModelo: datosActualizados.vehiculo,
+            idCarro: datosActualizados.idCarro,
+            citaFecha: datosActualizados.fecha,
+            citaEstado: datosActualizados.estado,
+            servicios: datosActualizados.servicios
+        };
+
+        console.log('📤 Enviando actualización:', datosAPI);
+
+        const response = await fetch(`http://localhost:8080/citas/actualizar/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(datosAPI)
+        });
+
+        if (response.status === 401) {
+            localStorage.removeItem('authToken');
+            window.location.href = '../Inicio Sesion/IniciarSeccionEmpleado.html';
+            return;
+        }
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`Error ${response.status}: ${errorText}`);
+        }
+
+        const citaActualizada = await response.json();
+        console.log('✅ Cita actualizada:', citaActualizada);
+
+        // Actualizar en la lista local
+        const index = todasLasCitas.findIndex(c => c.id === id);
+        if (index !== -1) {
+            todasLasCitas[index] = {
+                ...todasLasCitas[index],
+                cliente: datosActualizados.cliente,
+                modelo: datosActualizados.vehiculo,
+                idCarro: datosActualizados.idCarro,
+                fecha: formatearFecha(datosActualizados.fecha),
+                estado: datosActualizados.estado,
+                servicios: datosActualizados.servicios,
+                datosCompletos: { ...todasLasCitas[index].datosCompletos, ...datosAPI }
+            };
+            
+            // Actualizar también en citas filtradas
+            const indexFiltrado = citasFiltradas.findIndex(c => c.id === id);
+            if (indexFiltrado !== -1) {
+                citasFiltradas[indexFiltrado] = todasLasCitas[index];
+            }
+            
+            mostrarCitasReales();
+        }
+
+        Swal.fire({
+            title: '¡Éxito!',
+            text: `Cita #${id} actualizada correctamente`,
+            icon: 'success',
+            confirmButtonColor: '#3498db',
+            timer: 2000
+        });
+
+    } catch (error) {
+        console.error('❌ Error actualizando cita:', error);
+        
+        Swal.fire({
+            title: 'Error',
+            html: `No se pudo actualizar la cita.<br><small>${error.message}</small>`,
+            icon: 'error',
+            confirmButtonColor: '#e74c3c'
+        });
+    } finally {
+        mostrarLoader(false);
+    }
+}
+
+// 📅 OBTENER FECHA PARA INPUT DATETIME-LOCAL
+function obtenerFechaParaInput(fechaISO) {
+    if (!fechaISO) return '';
+    
+    try {
+        const fecha = new Date(fechaISO);
+        // Ajustar por diferencia de zona horaria
+        const offset = fecha.getTimezoneOffset() * 60000;
+        const fechaAjustada = new Date(fecha.getTime() - offset);
+        return fechaAjustada.toISOString().slice(0, 16);
+    } catch (error) {
+        return '';
+    }
+}
+
+        // 🗑️ ELIMINAR CITA REAL
+        async function eliminarCitaReal(id) {
+            const cita = todasLasCitas.find(c => c.id === id);
+            
+            Swal.fire({
+                title: '¿Estás seguro?',
+                html: `Esta acción eliminará la cita #${id} de <strong>${cita.cliente}</strong>.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#e74c3c',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                backdrop: 'rgba(0,0,0,0.4)'
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    try {
+                        const token = localStorage.getItem('authToken');
+                        const response = await fetch(`http://localhost:8080/citas/eliminar/${id}`, {
+                            method: 'DELETE',
+                            headers: {
+                                'Authorization': `Bearer ${token}`
+                            }
+                        });
+
+                        if (response.ok) {
+                            // Eliminar de la lista local
+                            todasLasCitas = todasLasCitas.filter(c => c.id !== id);
+                            citasFiltradas = citasFiltradas.filter(c => c.id !== id);
+                            mostrarCitasReales();
+                            
+                            Swal.fire({
+                                title: 'Cita Eliminada',
+                                text: `La cita #${id} ha sido eliminada correctamente.`,
+                                icon: 'success',
+                                confirmButtonColor: '#3498db',
+                                timer: 2000
+                            });
+                        } else {
+                            throw new Error(`Error ${response.status}`);
+                        }
+                    } catch (error) {
+                        console.error('Error eliminando cita:', error);
+                        Swal.fire({
+                            title: 'Error',
+                            text: 'No se pudo eliminar la cita. Intenta nuevamente.',
+                            icon: 'error',
+                            confirmButtonColor: '#e74c3c'
+                        });
+                    }
+                }
+            });
+        }
+
+        // 🔍 BUSCAR CITAS REALES
+        function buscarCitasReales() {
+            const busqueda = document.getElementById('searchInput').value.toLowerCase();
+            
+            citasFiltradas = todasLasCitas.filter(cita => 
+                cita.cliente.toLowerCase().includes(busqueda) || 
+                cita.modelo.toLowerCase().includes(busqueda) ||
+                cita.fecha.toLowerCase().includes(busqueda) ||
+                cita.estado.toLowerCase().includes(busqueda) ||
+                cita.id.toString().includes(busqueda) ||
+                (cita.servicios && cita.servicios.some(s => s.toLowerCase().includes(busqueda)))
+            );
+            
+            mostrarCitasReales();
+        }
+
+        // ⚠️ MOSTRAR ERROR
+        function mostrarError(mensaje) {
+            Swal.fire({
+                title: 'Error',
+                text: mensaje,
+                icon: 'error',
+                confirmButtonColor: '#e74c3c'
+            });
+        }
+
+        // 🔄 MOSTRAR/OCULTAR LOADER
+        function mostrarLoader(mostrar) {
+            const loader = document.getElementById('loader-container');
+            if (loader) {
+                loader.style.display = mostrar ? 'flex' : 'none';
+            }
+        }
+
+        // 🎪 USAR DATOS DE EJEMPLO (fallback)
+        function usarDatosEjemplo() {
+            console.log('🎮 Usando datos de ejemplo...');
+            
+            todasLasCitas = [
+                {
+                    id: 1,
+                    estado: "pendiente",
+                    modelo: "Toyota Corolla 2022",
+                    fecha: "17 de octubre de 2024, 20:15",
+                    idCarro: "CAR-001",
+                    cliente: "Juan Pérez",
+                    servicios: ["Cambio de aceite", "Rotación de llantas"]
+                },
+                {
+                    id: 2,
+                    estado: "completada",
+                    modelo: "Honda Civic 2021",
+                    fecha: "16 de octubre de 2024, 14:30", 
+                    idCarro: "CAR-002",
+                    cliente: "María García",
+                    servicios: ["Alineación y balanceo"]
+                }
+            ];
+            
+            citasFiltradas = [...todasLasCitas];
+            mostrarCitasReales();
+        }
+
+        // 🚀 INICIALIZAR PÁGINA
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Iniciando página de agendar...');
+            
+            // Ocultar loader después de cargar
+            setTimeout(() => {
+                obtenerCitasReales();
+            }, 1000);
+            
+            // Configurar búsqueda en tiempo real
+            document.getElementById('searchInput').addEventListener('input', buscarCitasReales);
+            
+            // Mejorar la experiencia táctil
+            document.addEventListener('touchstart', function(e) {
+                if (e.target.classList.contains('btn')) {
+                    e.target.style.transform = 'scale(0.95)';
+                }
+            });
+            
+            document.addEventListener('touchend', function(e) {
+                if (e.target.classList.contains('btn')) {
+                    e.target.style.transform = 'scale(1)';
+                }
+            });
+        });
+
+        console.log('✅ Sistema de citas reales cargado');
+    </script>
+</body>
+</html>

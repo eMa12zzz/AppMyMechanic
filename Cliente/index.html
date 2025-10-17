@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio cliente</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="Contacto">
+            <h4 class="contacto-titulo"> My Mechanic</h4>
+        <ul>
+            <li class="headerButton" id="abrir">
+                    <button><ion-icon name="notifications-outline"></ion-icon></button> 
+            </li>
+        </ul>
+    </div>
+
+    <!-- Modal de Notificaciones -->
+    <div class="modalNotificacionesContainer">
+        <div class="modalNotificaciones">
+            <div class="modalNotificaciones-header">
+                <h2>Notificaciones</h2>
+                <span class="cerrar" id="cerrar"><ion-icon name="close"></ion-icon></span>
+            </div>
+            <hr>
+            
+        </div>
+    </div>
+
+    <!--Cuerpo-->
+
+    <h2 class="bienvenida">Bienvenido/a</h2>
+    <div class="Cuerpo">
+        <div class="Cabezera"> 
+            <div class="perfilFoto">
+                <img src="img/WhatsApp Image 2025-06-30 at 5.02.07 PM.jpeg" alt="Foto de perfil">
+            </div>
+            <h2></h2>
+        </div>
+
+        <!--Anuncio (Solo ejemplo)-->
+       <div class="sliderAnuncio">
+            <div class="anuncio">
+                <img src="https://i.pinimg.com/originals/ff/bf/6c/ffbf6c47dfadf0831703c7985c606f0c.jpg" alt="Anuncio">
+            </div>
+       </div>
+    </div>
+
+
+    <!--Boton WhatsApp-->
+    <a href="https://api.whatsapp.com/send?phone=1234567890" class="whatsappButton" target="_blank">
+        <ion-icon name="logo-whatsapp"></ion-icon>
+    </a>
+
+    <!-- Esto es el nuevo BottomNav -->
+    <div class="BarraNavegacion">
+        <ul>
+            <li class="lista">
+                <a href="index.html">
+                    <span class="icon"><ion-icon name="document-text"></ion-icon></span>
+                    <span class="texto">Inicio</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="#" class="Restriccion">
+                    <span class="icon"><ion-icon name="calendar-outline"></ion-icon></span>
+                    <span class="texto">Agendar</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Historial.html">
+                    <span class="icon"><ion-icon name="documents-outline"></ion-icon></span>
+                    <span class="texto">Historial</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Configuracion.html">
+                    <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+                    <span class="texto">Configuración</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!--Alerta para BottomNav-->
+    <div class="alertaBarraNavegacionContainer">
+        <div class="alertaBarraNavegacion">
+            <span class="icono"><ion-icon name="alert-circle-outline"></ion-icon></span>
+            <div class="alertaBarraNavegacionMensaje">
+                <span class="texto">Solo personal autorizado.</span>
+            </div>
+            <span class="cerrarAlerta" id="alertaBarraNavegacionCerrar"><ion-icon name="close"></ion-icon></span>
+        </div>
+        <div class="progreso"></div>
+    </div>
+
+    <!--Iconos-->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <!--Script-->
+    <script src="js/script.js"></script>
+</body>
+</html>

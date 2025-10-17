@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - My Mechanic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.5;
+            padding: 15px;
+            padding-bottom: 80px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .Contacto {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .contacto-titulo {
+            color: var(--dark);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .headerButton button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .headerButton button:active {
+            transform: scale(0.95);
+        }
+
+        /* Título Configuración */
+        .tituloConfiguracion {
+            text-align: center;
+            margin: 20px 0 30px 0;
+            color: var(--dark);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        /* Lista de Configuración */
+        .configuracion {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .listaConfiguracion {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .listaConfiguracion:active {
+            transform: scale(0.98);
+        }
+
+        .iconoConfiguración {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .iconoConfiguración span:first-child {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            min-width: 30px;
+        }
+
+        .listaConfiguracion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-right: 20px;
+        }
+
+        /* Switch Toggle */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--success);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* WhatsApp Button */
+        .whatsappButton {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .whatsappButton:active {
+            transform: scale(0.95);
+        }
+
+        /* Barra de navegación */
+        .BarraNavegacion {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--card-bg);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .BarraNavegacion ul {
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
+        }
+
+        .BarraNavegacion .lista a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 0.75rem;
+            padding: 5px;
+        }
+
+        .BarraNavegacion .lista a.active {
+            color: var(--secondary);
+        }
+
+        .BarraNavegacion .icon {
+            font-size: 1.3rem;
+            margin-bottom: 3px;
+        }
+
+        /* Modal Notificaciones */
+        .modalNotificacionesContainer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modalNotificaciones {
+            background: white;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+        }
+
+        .modalNotificaciones-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modalNotificaciones-header h2 {
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .cerrar {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+                padding-bottom: 70px;
+            }
+            
+            .iconoConfiguración {
+                padding: 15px;
+            }
+            
+            .listaConfiguracion {
+                padding-right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="Contacto">
+        <h4 class="contacto-titulo">My Mechanic</h4>
+        <ul>
+            <li class="headerButton" id="abrir">
+                <button><i class="fas fa-bell"></i></button> 
+            </li>
+        </ul>
+    </div>
+
+    <!-- Modal de Notificaciones -->
+    <div class="modalNotificacionesContainer" id="modalNotificaciones">
+        <div class="modalNotificaciones">
+            <div class="modalNotificaciones-header">
+                <h2>Notificaciones</h2>
+                <span class="cerrar" id="cerrar"><i class="fas fa-times"></i></span>
+            </div>
+            <hr>
+            <div style="padding: 20px; text-align: center; color: var(--gray);">
+                No hay notificaciones nuevas
+            </div>
+        </div>
+    </div>
+
+    <!--Configuracion-->
+    <h2 class="tituloConfiguracion">Configuración</h2>
+
+    <ul class="configuracion">
+        <li class="listaConfiguracion">
+            <a href="#" class="iconoConfiguración">
+                <span><i class="fas fa-bell"></i></span>
+                <span>Notificaciones</span>
+            </a>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider round"></span>
+            </label>
+        </li>
+        <li class="listaConfiguracion">
+            <a href="#" class="iconoConfiguración">
+                <span><i class="fas fa-universal-access"></i></span>
+                <span>Accesibilidad</span>
+            </a>
+        </li>
+        <li class="listaConfiguracion">
+            <a href="#" class="iconoConfiguración">
+                <span><i class="fas fa-question-circle"></i></span>
+                <span>Centro Ayuda</span>
+            </a>
+        </li>
+        <li class="listaConfiguracion">
+            <a href="#" class="iconoConfiguración">
+                <span><i class="fas fa-file-contract"></i></span>
+                <span>Términos y Condiciones</span>
+            </a>
+        </li>
+        <li class="listaConfiguracion">
+            <a href="../Inicio Sesion/MenuSeccionEmpleado.html" class="iconoConfiguración" onclick="confirmarCerrarSesion(event)">
+                <span><i class="fas fa-sign-out-alt"></i></span>
+                <span>Cerrar Sesión</span>
+            </a>
+        </li>
+    </ul>
+
+    <!--Boton WhatsApp-->
+    <a href="https://api.whatsapp.com/send?phone=1234567890" class="whatsappButton" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Barra de Navegación -->
+    <div class="BarraNavegacion">
+        <ul>
+            <li class="lista">
+                <a href="index.html">
+                    <span class="icon"><i class="fas fa-home"></i></span>
+                    <span class="texto">Inicio</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Agendar.html">
+                    <span class="icon"><i class="fas fa-calendar"></i></span>
+                    <span class="texto">Agendar</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Historial.html">
+                    <span class="icon"><i class="fas fa-history"></i></span>
+                    <span class="texto">Historial</span>
+                </a>
+            </li>
+            <li class="lista">
+                <a href="Configuracion.html" class="active">
+                    <span class="icon"><i class="fas fa-cog"></i></span>
+                    <span class="texto">Configuración</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- SweetAlert JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        // Modal de notificaciones
+        document.getElementById('abrir').addEventListener('click', function() {
+            document.getElementById('modalNotificaciones').style.display = 'flex';
+        });
+
+        document.getElementById('cerrar').addEventListener('click', function() {
+            document.getElementById('modalNotificaciones').style.display = 'none';
+        });
+
+        // Cerrar modal al hacer click fuera
+        document.getElementById('modalNotificaciones').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+
+        // Confirmar cierre de sesión
+        function confirmarCerrarSesion(event) {
+            event.preventDefault();
+            
+            Swal.fire({
+                title: '¿Cerrar Sesión?',
+                text: '¿Estás seguro de que deseas cerrar sesión?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#e74c3c',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, cerrar sesión',
+                cancelButtonText: 'Cancelar',
+                backdrop: 'rgba(0,0,0,0.4)'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Redirigir después de confirmar
+                    window.location.href = event.target.closest('a').href;
+                }
+            });
+        }
+
+        // Mejorar experiencia táctil
+        document.querySelectorAll('.listaConfiguracion').forEach(item => {
+            item.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.98)';
+            });
+            
+            item.addEventListener('touchend', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
